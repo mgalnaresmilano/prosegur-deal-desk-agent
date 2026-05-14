@@ -11,7 +11,12 @@ private class DealDeskApplyRecommendationsTest {
 
     @TestSetup
     static void setup() {
-        Account acc = new Account(Name = 'Apply Test Account');
+        Account acc = new Account(
+            Name = 'Apply Test Account',
+            Industry = 'Security',
+            NumberOfEmployees = 20,
+            AnnualRevenue = 600000
+        );
         insert acc;
         Opportunity opp = new Opportunity(
             Name = 'Apply Test Opp',
@@ -23,15 +28,15 @@ private class DealDeskApplyRecommendationsTest {
 
         Id stdPbId = Test.getStandardPricebookId();
         List<Product2> products = new List<Product2>{
-            new Product2(Name = 'Welcome Pack',          IsActive = true, ProductCode = 'AP-001'),
-            new Product2(Name = 'Premium Polo Shirt',    IsActive = true, ProductCode = 'AP-002'),
-            new Product2(Name = 'Travel Backpack',       IsActive = true, ProductCode = 'AP-003'),
-            new Product2(Name = 'Coffee Mug',            IsActive = true, ProductCode = 'AP-004')
+            new Product2(Name = 'Alarma Negocios PRO',  IsActive = true, ProductCode = 'AP-001'),
+            new Product2(Name = 'Cámara IP DOMO',       IsActive = true, ProductCode = 'AP-002'),
+            new Product2(Name = 'Servicio Acuda',       IsActive = true, ProductCode = 'AP-003'),
+            new Product2(Name = 'Pack MPA',             IsActive = true, ProductCode = 'AP-004')
         };
         insert products;
 
         List<PricebookEntry> pbes = new List<PricebookEntry>();
-        Decimal[] prices = new Decimal[]{ 10.00, 3.49, 4.99, 3.99 };
+        Decimal[] prices = new Decimal[]{ 51.90, 4.13, 7.00, 6.00 };
         for (Integer i = 0; i < products.size(); i++) {
             pbes.add(new PricebookEntry(
                 Pricebook2Id = stdPbId,
@@ -51,7 +56,7 @@ private class DealDeskApplyRecommendationsTest {
         insert q;
 
         List<QuoteLineItem> qlis = new List<QuoteLineItem>();
-        Decimal[] quantities = new Decimal[]{ 5, 300, 300, 300 };
+        Decimal[] quantities = new Decimal[]{ 1, 2, 1, 1 };
         for (Integer i = 0; i < products.size(); i++) {
             qlis.add(new QuoteLineItem(
                 QuoteId = q.Id,
@@ -67,7 +72,7 @@ private class DealDeskApplyRecommendationsTest {
     @IsTest
     static void testApplyRecommendations() {
         Quote q = [SELECT Id FROM Quote WHERE Name = 'Apply Test Quote' LIMIT 1];
-        applyLineDiscount(q.Id, 1.5);
+        applyLineDiscount(q.Id, 12);
 
         DealDeskAnalyzer.ActionRequest analyzeReq = new DealDeskAnalyzer.ActionRequest();
         analyzeReq.quoteId = q.Id;
@@ -76,7 +81,7 @@ private class DealDeskApplyRecommendationsTest {
         List<DealDesk_Recommendation__c> recsBefore = [
             SELECT Id, Applied__c FROM DealDesk_Recommendation__c WHERE Quote__c = :q.Id
         ];
-        System.assert(!recsBefore.isEmpty(), 'Recommendations should exist before apply');
+        System.assert(!recsBefore.isEmpty(), 'Debe haber recomendaciones antes del apply');
 
         DealDeskApplyRecommendations.ActionRequest applyReq = new DealDeskApplyRecommendations.ActionRequest();
         applyReq.quoteId = q.Id;
@@ -89,17 +94,54 @@ private class DealDeskApplyRecommendationsTest {
         Test.stopTest();
 
         System.assertEquals(1, results.size());
-        System.assert(results[0].confirmationMessage.contains('successfully applied'),
-            'Should confirm successful apply');
-        System.assert(results[0].confirmationMessage.contains('Applied recommended discounts to'),
-            'Should report number of lines applied');
+        System.assert(results[0].confirmationMessage.contains('He aplicado'),
+            'Debe confirmar el apply en español');
+        System.assert(results[0].confirmationMessage.contains('Líneas actualizadas'),
+            'Debe reportar líneas actualizadas');
 
-        List<DealDesk_Recommendation__c> recsAfter = [
-            SELECT Id, Applied__c FROM DealDesk_Recommendation__c
+        Integer appliedCount = [
+            SELECT COUNT() FROM DealDesk_Recommendation__c
             WHERE Quote__c = :q.Id AND Applied__c = true
         ];
-        System.assertEquals(recsBefore.size(), recsAfter.size(),
-            'All recommendations should be marked as applied');
+        System.assertEquals(recsBefore.size(), appliedCount,
+            'Todas las recomendaciones deben quedar marcadas como aplicadas');
+    }
+
+    @IsTest
+    static void testApplyOneRecommendation() {
+        Quote q = [SELECT Id FROM Quote WHERE Name = 'Apply Test Quote' LIMIT 1];
+        applyLineDiscount(q.Id, 12);
+
+        DealDeskAnalyzer.ActionRequest req = new DealDeskAnalyzer.ActionRequest();
+        req.quoteId = q.Id;
+        DealDeskAnalyzer.analyzeQuote(new List<DealDeskAnalyzer.ActionRequest>{ req });
+
+        List<DealDesk_Recommendation__c> recs = [
+            SELECT Id, QuoteLineItemId__c, Recommended_Discount__c
+            FROM DealDesk_Recommendation__c WHERE Quote__c = :q.Id
+            LIMIT 1
+        ];
+        System.assert(!recs.isEmpty());
+
+        Test.startTest();
+        Boolean ok = DealDeskApplyRecommendations.applyOne(recs[0].Id);
+        Test.stopTest();
+
+        System.assertEquals(true, ok, 'applyOne debe devolver true');
+
+        DealDesk_Recommendation__c afterRec = [
+            SELECT Applied__c FROM DealDesk_Recommendation__c WHERE Id = :recs[0].Id
+        ];
+        System.assertEquals(true, afterRec.Applied__c,
+            'La recomendación debe quedar marcada como aplicada');
+    }
+
+    @IsTest
+    static void testApplyOneInvalidId() {
+        Test.startTest();
+        Boolean ok = DealDeskApplyRecommendations.applyOne(null);
+        Test.stopTest();
+        System.assertEquals(false, ok);
     }
 
     @IsTest
@@ -113,7 +155,7 @@ private class DealDeskApplyRecommendationsTest {
 
         System.assertEquals(1, results.size());
         System.assert(results[0].confirmationMessage.contains('Error'),
-            'Should return error for empty input');
+            'Debe devolver error si no hay Quote Id');
     }
 
     @IsTest
@@ -131,7 +173,7 @@ private class DealDeskApplyRecommendationsTest {
         Test.stopTest();
 
         System.assertEquals(1, results.size());
-        System.assert(results[0].confirmationMessage.contains('No pending recommendations'),
-            'Should indicate no pending recs');
+        System.assert(results[0].confirmationMessage.contains('Líneas actualizadas: 0'),
+            'Debe indicar 0 líneas actualizadas si no hay recomendaciones');
     }
 }

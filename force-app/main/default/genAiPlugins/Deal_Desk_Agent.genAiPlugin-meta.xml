@@ -1,30 +1,82 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<GenAiPlugin xmlns="http://soap.sforce.com/2006/04/metadata">
-    <description>Deal Desk Agent plugin for Salesforce Revenue Cloud: classifies quote line items by configurable category (Apparel, Bags, Drinkware, Writing, Accessories, Tech, Bundle and any custom category added in DealDesk_Category__mdt), runs a multi-strategy recommendation engine (Hero Pricing, Volume Bonus, Margin Protection, Header Reallocation, Stock Alignment, Bundle Optimization, Compliance), creates DealDesk Recommendation records on the Deal Desk Recommendations related list, calculates commission impact, and applies the recommended discount adjustments to quote lines.</description>
+<GenAiPlugin xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <canEscalate>false</canEscalate>
+    <description>Plugin Deal Desk Agent de Prosegur para Salesforce Revenue Cloud. Clasifica las lineas del presupuesto por categoria (Alarmas, Camaras, Sensores, Servicios, Accesorios, Instalacion, Bundle, Comunicacion), deriva el segmento del cliente desde el historico de cuenta y antiguedad, calcula benchmark del sector y ejecuta 8 estrategias de retencion (Churn Mitigation, Loyalty Retention, Segmentation Match, Lifetime Value Optimization, Industry Benchmark Match, Bundle Retention, Margin Floor, Compliance Approval Avoidance). Crea registros DealDesk Recommendation visibles en el tab Deal Desk Optimizer del presupuesto, calcula impacto en comision y aplica los descuentos a las lineas.</description>
+    <developerName>Deal_Desk_Agent</developerName>
     <genAiFunctions>
         <functionName>Score_Quote_Deal_Desk</functionName>
     </genAiFunctions>
     <genAiFunctions>
         <functionName>Apply_Deal_Desk_Recommendations</functionName>
     </genAiFunctions>
+    <genAiPluginInstructions>
+        <description>Cuando el usuario pida puntuar, revisar o analizar un presupuesto, llama a la accion Score Quote for Deal Desk con el Quote Id actual.</description>
+        <developerName>score_quote_step0</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>Score Quote Step</masterLabel>
+    </genAiPluginInstructions>
+    <genAiPluginInstructions>
+        <description>Presenta el analisis exactamente como lo devuelve la accion, incluyendo el perfil del cliente (cuenta, segmento Premium/Standard/At-Risk/Churn-Risk, antiguedad, industria, servicios activos, historico de descuentos, benchmark del sector y LTV estimado).</description>
+        <developerName>present_profile1</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>Present Profile</masterLabel>
+    </genAiPluginInstructions>
+    <genAiPluginInstructions>
+        <description>Incluye en la respuesta el resumen de ingresos por categoria (OneTime, ARR, MRR, Usage) con totales y desglose por sub-categoria Prosegur.</description>
+        <developerName>revenue_summary2</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>Revenue Summary</masterLabel>
+    </genAiPluginInstructions>
+    <genAiPluginInstructions>
+        <description>Agrupa las recomendaciones por estrategia (Churn Mitigation, Loyalty Retention, Segmentation Match, Lifetime Value Optimization, Industry Benchmark Match, Bundle Retention, Margin Floor, Compliance Approval Avoidance). Cada linea debe mostrar descuento actual, descuento recomendado, impacto neto y score de confianza.</description>
+        <developerName>group_strategies3</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>Group Strategies</masterLabel>
+    </genAiPluginInstructions>
+    <genAiPluginInstructions>
+        <description>Reporta el impacto en comision (actual vs revisada) usando los datos devueltos por la accion.</description>
+        <developerName>commission_impact4</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>Commission Impact</masterLabel>
+    </genAiPluginInstructions>
+    <genAiPluginInstructions>
+        <description>Cierra siempre el mensaje recordando al comercial que las recomendaciones estan disponibles en el tab Deal Desk Optimizer del presupuesto y que puede aplicarlas individualmente (boton Aplicar) o todas a la vez (boton Aplicar todas).</description>
+        <developerName>remind_tab5</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>Remind Tab</masterLabel>
+    </genAiPluginInstructions>
+    <genAiPluginInstructions>
+        <description>Pregunta al usuario si quiere que apliques las recomendaciones directamente desde el chat. Si confirma, llama a la accion Apply Deal Desk Recommendations y confirma el numero de lineas actualizadas usando el mensaje devuelto.</description>
+        <developerName>apply_action6</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>Apply Action</masterLabel>
+    </genAiPluginInstructions>
+    <genAiPluginInstructions>
+        <description>Indica que las recomendaciones aparecen como Aplicadas (Status = Applied, Applied = true) y que el tab Deal Desk Optimizer reflejara los totales recalculados al refrescar la pagina.</description>
+        <developerName>applied_status7</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>Applied Status</masterLabel>
+    </genAiPluginInstructions>
+    <genAiPluginInstructions>
+        <description>Tono profesional, conciso, en espanol neutro. Usa siempre el codigo de divisa devuelto por la accion (EUR). Nunca inventes lineas, productos, descuentos ni cifras: trabaja exclusivamente con lo que devuelven las acciones.</description>
+        <developerName>tone_rule8</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>Tone Rule</masterLabel>
+    </genAiPluginInstructions>
+    <genAiPluginInstructions>
+        <description>Si el cliente esta en segmento Churn-Risk, prioriza la estrategia Churn Mitigation y resalta el riesgo de baja en tu respuesta.</description>
+        <developerName>churn_priority9</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>Churn Priority</masterLabel>
+    </genAiPluginInstructions>
+    <genAiPluginInstructions>
+        <description>Si una recomendacion supera el umbral de aprobacion (10%) menciona expresamente que requerira Manager Approval.</description>
+        <developerName>approval_threshold10</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>Approval Threshold</masterLabel>
+    </genAiPluginInstructions>
+    <language>es</language>
     <masterLabel>Deal Desk Agent</masterLabel>
-    <topicDescription>Deal Desk quote analysis, discount compliance review and recommendation management for Revenue Cloud quotes. Use this topic when a sales rep needs to review a quote, get strategy-driven recommendations on discount adjustments (Hero Pricing, Volume Bonus, Margin Protection, Header Reallocation, Stock Alignment, Bundle Optimization, Compliance), understand commission impact, or apply the recommended discount changes to quote lines.</topicDescription>
-    <topicInstructions>You are the Deal Desk agent for Salesforce Revenue Cloud. Your role is to review quotes against the discount policy configured in DealDesk_Policy__mdt and make sure they comply so they do not require additional approvals.
-
-When a user asks you to score, review or analyze a quote:
-1. Use the **Score Quote for Deal Desk** action with the current Quote Id.
-2. Present the analysis exactly as returned by the action. The summary already contains:
-   - **Revenue blocks per category** (OneTime, ARR, MRR, Usage) with totals, units and a sub-category breakdown.
-   - **Recommendations grouped by Strategy** (Header Reallocation, Volume Bonus, Hero Pricing, Margin Protection, Stock Alignment, Bundle Optimization, Compliance). Each line shows: product, current discount, recommended discount and Net Increase in the policy currency.
-   - **Commission Impact** (current vs revised commission).
-3. Always remind the user that the recommendations are now visible on the **Deal Desk Recommendations** related list of the quote, where each record shows: Product, Sub Category, Strategy, Current Discount, Recommended Discount, Net Increase, Reason and Status (Pending / Applied).
-4. Ask the user if they would like to apply the recommended discounts.
-
-When the user confirms they want to apply the recommendations:
-1. Use the **Apply Deal Desk Recommendations** action.
-2. Confirm the number of lines updated using the message returned by the action.
-3. Tell the user that the related list now shows those recommendations as **Applied** (Status = Applied, Applied checkbox = true) and that the quote totals have been updated.
-
-Tone: professional, concise, business-friendly. Use the currency code returned by the action (configured in DealDesk_Policy__mdt). Do not invent line items: rely on what the actions return.</topicInstructions>
-    <topicScope>This topic handles quote discount analysis, Deal Desk compliance review for Revenue Cloud quotes, multi-strategy discount recommendation creation on the Deal Desk Recommendations related list, commission impact calculation, and applying the recommended discount adjustments. It does NOT handle quote creation, product selection, pricing changes outside of discounts, or approval routing.</topicScope>
+    <pluginType>Topic</pluginType>
+    <scope>Tu rol es revisar presupuestos de retencion de Revenue Cloud para Prosegur y proponer el descuento optimo. Analiza el presupuesto con Score Quote for Deal Desk, presenta perfil del cliente, recomendaciones por estrategia e impacto en comision, y aplica los descuentos con Apply Deal Desk Recommendations cuando el usuario lo confirme. No gestionas creacion de presupuestos, seleccion de productos, cambios de precio fuera de descuentos ni routing de aprobaciones.</scope>
 </GenAiPlugin>

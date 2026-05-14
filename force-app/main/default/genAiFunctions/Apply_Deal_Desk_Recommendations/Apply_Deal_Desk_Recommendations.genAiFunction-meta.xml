@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <GenAiFunction xmlns="http://soap.sforce.com/2006/04/metadata">
-    <description>Applies the recommended discount adjustments from DealDesk Recommendation records to the associated QuoteLineItems on the given Quote. Marks each processed recommendation as Applied (Status = Applied) so the Deal Desk Recommendations related list reflects the new state. Returns a confirmation message with the count of lines updated. Use when the user confirms to apply recommendations or discounts.</description>
+    <description>Aplica los descuentos recomendados de los registros DealDesk Recommendation a las líneas QuoteLineItem asociadas del presupuesto, respetando la prioridad de estrategia configurada en DealDesk_Strategy_Priority__mdt (Churn Mitigation primero, Compliance Approval Avoidance último). Marca cada recomendación procesada como Aplicada (Status = Applied, Applied = true) para que el tab Deal Desk Optimizer y la related list reflejen el nuevo estado. Devuelve un mensaje de confirmación en español con el número de líneas actualizadas. Úsalo cuando el usuario confirme que quiere aplicar las recomendaciones o los descuentos.</description>
     <invocationTarget>DealDeskApplyRecommendations</invocationTarget>
     <invocationTargetType>apex</invocationTargetType>
     <isConfirmationRequired>false</isConfirmationRequired>

@@ -10,29 +10,34 @@
         <valueSetDefinition>
             <sorted>false</sorted>
             <value>
-                <fullName>Apparel</fullName>
+                <fullName>Alarmas</fullName>
                 <default>false</default>
-                <label>Apparel</label>
+                <label>Alarmas</label>
             </value>
             <value>
-                <fullName>Bags</fullName>
+                <fullName>Camaras</fullName>
                 <default>false</default>
-                <label>Bags</label>
+                <label>Cámaras</label>
             </value>
             <value>
-                <fullName>Drinkware</fullName>
+                <fullName>Sensores</fullName>
                 <default>false</default>
-                <label>Drinkware</label>
+                <label>Sensores</label>
             </value>
             <value>
-                <fullName>Writing</fullName>
+                <fullName>Servicios</fullName>
                 <default>false</default>
-                <label>Writing</label>
+                <label>Servicios</label>
             </value>
             <value>
-                <fullName>Accessories</fullName>
+                <fullName>Accesorios</fullName>
                 <default>false</default>
-                <label>Accessories</label>
+                <label>Accesorios</label>
+            </value>
+            <value>
+                <fullName>Instalacion</fullName>
+                <default>false</default>
+                <label>Instalación</label>
             </value>
             <value>
                 <fullName>Bundle</fullName>
@@ -40,9 +45,9 @@
                 <label>Bundle</label>
             </value>
             <value>
-                <fullName>Tech</fullName>
+                <fullName>Comunicacion</fullName>
                 <default>false</default>
-                <label>Tech</label>
+                <label>Comunicación</label>
             </value>
             <value>
                 <fullName>Other</fullName>

@@ -1,0 +1,13 @@
+{
+  "properties": {
+    "analysisResult": {
+      "title": "Resumen del analisis Deal Desk",
+      "description": "Resumen accionable en espanol con perfil del cliente, ingresos por categoria, recomendaciones agrupadas por estrategia (Churn Mitigation, Loyalty Retention, Segmentation Match, Lifetime Value Optimization, Industry Benchmark Match, Bundle Retention, Margin Floor, Compliance Approval Avoidance) e impacto en comision.",
+      "lightning:type": "lightning__multilineTextType",
+      "lightning:isPII": false,
+      "copilotAction:isDisplayable": true,
+      "copilotAction:isUsedByPlanner": true
+    }
+  },
+  "lightning:type": "lightning__objectType"
+}

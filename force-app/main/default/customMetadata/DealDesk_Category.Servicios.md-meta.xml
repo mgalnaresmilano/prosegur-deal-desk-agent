@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-    <label>Apparel</label>
+    <label>Servicios</label>
     <protected>false</protected>
     <values>
         <field>Display_Order__c</field>
-        <value xsi:type="xsd:double">2.0</value>
+        <value xsi:type="xsd:double">5.0</value>
     </values>
     <values>
         <field>Hero_Keywords__c</field>
-        <value xsi:type="xsd:string">sudadera,polo,hoodie,premium</value>
+        <value xsi:type="xsd:string">acuda,vigilancia,intervencion</value>
     </values>
     <values>
         <field>Is_Hero_Category__c</field>
@@ -16,10 +16,10 @@
     </values>
     <values>
         <field>Keywords__c</field>
-        <value xsi:type="xsd:string">polo,camiseta,camisa,sudadera,gorra,apparel,t-shirt,tshirt,hoodie,jacket,cap,clothing</value>
+        <value xsi:type="xsd:string">servicio,acuda,vigilancia,monitorizacion,monitorización,policia,policía,intervencion,intervención,custodia</value>
     </values>
     <values>
         <field>Selling_Model_Category__c</field>
-        <value xsi:type="xsd:string">Auto</value>
+        <value xsi:type="xsd:string">MRR</value>
     </values>
 </CustomMetadata>

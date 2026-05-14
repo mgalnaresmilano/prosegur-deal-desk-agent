@@ -1,21 +1,46 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
-    <description>Grants read/edit access to every field on DealDesk_Recommendation__c plus the Deal Desk comment fields on Quote. Assign this to any user (admin, sales rep, Agentforce running user) that needs to see the Deal Desk Recommendations related list and trigger the Deal Desk Agent. DealDesk_Recommendation__c is Master-Detail under Quote, so it inherits Quote sharing and only field-level security is granted here.</description>
+    <description>FLS for the DealDesk Recommendation Prosegur retention fields and the Quote Deal Desk comments. Assign to any user that needs to view the Deal Desk Optimizer LWC, the related list and trigger the agent.</description>
     <hasActivationRequired>false</hasActivationRequired>
     <label>Deal Desk Recommendations Access</label>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>DealDesk_Recommendation__c.Account_Tenure_Months__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
         <field>DealDesk_Recommendation__c.Applied__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
-        <editable>true</editable>
-        <field>DealDesk_Recommendation__c.Category__c</field>
+        <editable>false</editable>
+        <field>DealDesk_Recommendation__c.Confidence_Score__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
         <field>DealDesk_Recommendation__c.Current_Discount__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>DealDesk_Recommendation__c.Customer_Segment__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>DealDesk_Recommendation__c.Historical_Discount_Avg__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>DealDesk_Recommendation__c.Industry_Benchmark_Discount__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>DealDesk_Recommendation__c.Margin_After_Discount__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
@@ -30,17 +55,22 @@
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>DealDesk_Recommendation__c.QuoteLineItemId__c</field>
+        <field>DealDesk_Recommendation__c.Reason__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
-        <editable>true</editable>
-        <field>DealDesk_Recommendation__c.Reason__c</field>
+        <editable>false</editable>
+        <field>DealDesk_Recommendation__c.Recommendation_Source__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
         <field>DealDesk_Recommendation__c.Recommended_Discount__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>DealDesk_Recommendation__c.Similar_Customers_Count__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>

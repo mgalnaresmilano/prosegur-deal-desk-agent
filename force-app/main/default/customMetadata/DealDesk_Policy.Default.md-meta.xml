@@ -4,19 +4,19 @@
     <protected>false</protected>
     <values>
         <field>ARR_Discount_Threshold__c</field>
-        <value xsi:type="xsd:double">25.0</value>
+        <value xsi:type="xsd:double">15.0</value>
     </values>
     <values>
         <field>ARR_Recommended_Discount__c</field>
-        <value xsi:type="xsd:double">12.0</value>
+        <value xsi:type="xsd:double">8.0</value>
     </values>
     <values>
         <field>Commission_Payout_Rate__c</field>
-        <value xsi:type="xsd:double">7.2</value>
+        <value xsi:type="xsd:double">6.5</value>
     </values>
     <values>
         <field>Compliance_Threshold_Multiplier__c</field>
-        <value xsi:type="xsd:double">5.0</value>
+        <value xsi:type="xsd:double">2.0</value>
     </values>
     <values>
         <field>Currency_Code__c</field>
@@ -24,50 +24,46 @@
     </values>
     <values>
         <field>Current_Attainment_Percentage__c</field>
-        <value xsi:type="xsd:double">48.0</value>
+        <value xsi:type="xsd:double">62.0</value>
     </values>
     <values>
         <field>Hero_Pricing_Min_Net_Total__c</field>
-        <value xsi:type="xsd:double">500.0</value>
+        <value xsi:type="xsd:double">40.0</value>
     </values>
     <values>
         <field>MRR_Discount_Threshold__c</field>
-        <value xsi:type="xsd:double">20.0</value>
+        <value xsi:type="xsd:double">15.0</value>
     </values>
     <values>
         <field>MRR_Recommended_Discount__c</field>
-        <value xsi:type="xsd:double">10.0</value>
-    </values>
-    <values>
-        <field>Margin_Protection_Max_List_Price__c</field>
-        <value xsi:type="xsd:double">1.0</value>
-    </values>
-    <values>
-        <field>Max_Recommendations__c</field>
         <value xsi:type="xsd:double">8.0</value>
     </values>
     <values>
+        <field>Margin_Protection_Max_List_Price__c</field>
+        <value xsi:type="xsd:double">15.0</value>
+    </values>
+    <values>
+        <field>Max_Recommendations__c</field>
+        <value xsi:type="xsd:double">6.0</value>
+    </values>
+    <values>
         <field>OneTime_Discount_Threshold__c</field>
-        <value xsi:type="xsd:double">1.0</value>
+        <value xsi:type="xsd:double">5.0</value>
     </values>
     <values>
         <field>OneTime_Recommended_Discount__c</field>
-        <value xsi:type="xsd:double">0.5</value>
+        <value xsi:type="xsd:double">2.0</value>
     </values>
     <values>
         <field>Stock_Alignment_Ratio__c</field>
         <value xsi:type="xsd:double">0.8</value>
     </values>
     <values>
-        <field>Stock_Field_API_Name__c</field>
-        <value xsi:nil="true"/>
-    </values>
-    <values>
         <field>Volume_Bonus_Discount__c</field>
-        <value xsi:type="xsd:double">0.5</value>
+        <value xsi:type="xsd:double">3.0</value>
     </values>
     <values>
         <field>Volume_Bonus_Threshold__c</field>
-        <value xsi:type="xsd:double">250.0</value>
+        <value xsi:type="xsd:double">5.0</value>
     </values>
 </CustomMetadata>

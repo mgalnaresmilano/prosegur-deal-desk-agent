@@ -172,34 +172,35 @@ public with sharing class DealDeskConfig {
 
     private static DealDesk_Policy__mdt buildFallbackPolicy() {
         DealDesk_Policy__mdt p = new DealDesk_Policy__mdt();
-        p.ARR_Discount_Threshold__c = 25;
-        p.MRR_Discount_Threshold__c = 20;
-        p.OneTime_Discount_Threshold__c = 1;
-        p.ARR_Recommended_Discount__c = 12;
-        p.MRR_Recommended_Discount__c = 10;
-        p.OneTime_Recommended_Discount__c = 0.5;
-        p.Volume_Bonus_Threshold__c = 250;
-        p.Volume_Bonus_Discount__c = 0.5;
+        p.ARR_Discount_Threshold__c = 15;
+        p.MRR_Discount_Threshold__c = 15;
+        p.OneTime_Discount_Threshold__c = 5;
+        p.ARR_Recommended_Discount__c = 8;
+        p.MRR_Recommended_Discount__c = 8;
+        p.OneTime_Recommended_Discount__c = 2;
+        p.Volume_Bonus_Threshold__c = 5;
+        p.Volume_Bonus_Discount__c = 3;
         p.Stock_Alignment_Ratio__c = 0.80;
-        p.Commission_Payout_Rate__c = 7.2;
-        p.Current_Attainment_Percentage__c = 48;
-        p.Max_Recommendations__c = 8;
-        p.Hero_Pricing_Min_Net_Total__c = 500;
-        p.Margin_Protection_Max_List_Price__c = 1.0;
-        p.Compliance_Threshold_Multiplier__c = 5;
+        p.Commission_Payout_Rate__c = 6.5;
+        p.Current_Attainment_Percentage__c = 62;
+        p.Max_Recommendations__c = 6;
+        p.Hero_Pricing_Min_Net_Total__c = 40;
+        p.Margin_Protection_Max_List_Price__c = 15;
+        p.Compliance_Threshold_Multiplier__c = 2;
         p.Currency_Code__c = 'EUR';
         return p;
     }
 
     private static Map<String, Integer> buildFallbackPriorities() {
         return new Map<String, Integer>{
-            'Volume Bonus' => 1,
-            'Header Reallocation' => 2,
-            'Compliance' => 3,
-            'Stock Alignment' => 4,
-            'Margin Protection' => 5,
-            'Hero Pricing' => 6,
-            'Bundle Optimization' => 7
+            'Churn Mitigation' => 1,
+            'Loyalty Retention' => 2,
+            'Segmentation Match' => 3,
+            'Lifetime Value Optimization' => 4,
+            'Industry Benchmark Match' => 5,
+            'Bundle Retention' => 6,
+            'Margin Floor' => 7,
+            'Compliance Approval Avoidance' => 8
         };
     }
 

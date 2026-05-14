@@ -32,11 +32,12 @@ private class DealDeskConfigTest {
         Test.stopTest();
 
         System.assertNotEquals(null, priorities);
-        System.assert(priorities.containsKey('Volume Bonus'),
-            'Volume Bonus must be present (CMT or fallback)');
-        System.assert(priorities.containsKey('Header Reallocation'));
-        System.assert(priorities.get('Volume Bonus') < priorities.get('Hero Pricing'),
-            'Volume Bonus must beat Hero Pricing in priority');
+        System.assert(priorities.containsKey('Churn Mitigation'),
+            'Churn Mitigation must be present (CMT or fallback)');
+        System.assert(priorities.containsKey('Compliance Approval Avoidance'),
+            'Compliance Approval Avoidance must be present');
+        System.assert(priorities.get('Churn Mitigation') < priorities.get('Compliance Approval Avoidance'),
+            'Churn Mitigation must beat Compliance Approval Avoidance in priority');
     }
 
     @IsTest

@@ -7,6 +7,6 @@
   ],
   "name": "deal-desk-agent-for-revenue-cloud",
   "namespace": "",
-  "sfdcLoginUrl": "https://login.salesforce.com",
+  "sfdcLoginUrl": "https://glopez-qbrcb250325-demo.my.salesforce.com",
   "sourceApiVersion": "66.0"
 }

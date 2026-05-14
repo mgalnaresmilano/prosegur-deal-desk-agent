@@ -4,7 +4,8 @@
  * DealDesk_Strategy_Priority__mdt records (configurable per org via CMT).
  *
  * Exposed via @InvocableMethod so it can be used by the
- * `Apply Deal Desk Recommendations` GenAi function.
+ * `Apply Deal Desk Recommendations` GenAi function, and as static helpers for
+ * the Deal Desk Optimizer LWC (per-recommendation apply + apply-all).
  */
 public with sharing class DealDeskApplyRecommendations {
 
@@ -20,18 +21,69 @@ public with sharing class DealDeskApplyRecommendations {
 
     @InvocableMethod(
         label='Apply Deal Desk Recommendations'
-        description='Applies the recommended discount adjustments from DealDesk Recommendation records to the associated QuoteLineItems on the given Quote. Returns a confirmation message with the count of lines updated. Use when the user says apply recommendations, apply discounts, or update the quote.'
+        description='Aplica los descuentos recomendados (DealDesk Recommendation) a las líneas de presupuesto asociadas, respetando la prioridad de estrategia configurada en DealDesk_Strategy_Priority__mdt. Marca cada recomendación procesada como Aplicada (Status = Applied). Devuelve un mensaje de confirmación en español con el número de líneas actualizadas. Úsalo cuando el usuario confirme que quiere aplicar las recomendaciones.'
     )
     public static List<ActionResult> applyRecommendations(List<ActionRequest> requests) {
         List<ActionResult> results = new List<ActionResult>();
         if (requests == null || requests.isEmpty() || requests[0].quoteId == null) {
             ActionResult r = new ActionResult();
-            r.confirmationMessage = 'Error: No Quote ID provided.';
+            r.confirmationMessage = 'Error: no se ha recibido ningún Quote ID.';
             results.add(r);
             return results;
         }
 
         Id quoteId = requests[0].quoteId;
+        ApplyResult applyResult = applyAllInternal(quoteId);
+
+        ActionResult ar = new ActionResult();
+        ar.confirmationMessage = 'He aplicado las recomendaciones a tu presupuesto.\n'
+            + 'Líneas actualizadas: ' + applyResult.appliedCount + ' de '
+            + applyResult.totalCount + '. '
+            + 'Las recomendaciones aparecen ahora como Aplicadas en el tab '
+            + '**Deal Desk Optimizer** del presupuesto.';
+        results.add(ar);
+
+        return results;
+    }
+
+    /**
+     * Applies a single recommendation to its QuoteLineItem.
+     * Returns true if the discount was successfully written.
+     */
+    public static Boolean applyOne(Id recommendationId) {
+        if (recommendationId == null) {
+            return false;
+        }
+        List<DealDesk_Recommendation__c> recs = [
+            SELECT Id, QuoteLineItemId__c, Recommended_Discount__c, Applied__c
+            FROM DealDesk_Recommendation__c
+            WHERE Id = :recommendationId
+            LIMIT 1
+        ];
+        if (recs.isEmpty()) {
+            return false;
+        }
+        DealDesk_Recommendation__c rec = recs[0];
+        if (rec.QuoteLineItemId__c == null) {
+            return false;
+        }
+        Decimal pct = rec.Recommended_Discount__c == null ? 0 : rec.Recommended_Discount__c;
+        update new QuoteLineItem(Id = rec.QuoteLineItemId__c, Discount = pct);
+        rec.Applied__c = true;
+        update rec;
+        return true;
+    }
+
+    /**
+     * Applies every pending recommendation for the given Quote. Returns an
+     * ApplyResult with the counts used by both the invocable wrapper and the
+     * Optimizer LWC.
+     */
+    public static ApplyResult applyAllInternal(Id quoteId) {
+        ApplyResult out = new ApplyResult();
+        if (quoteId == null) {
+            return out;
+        }
 
         List<DealDesk_Recommendation__c> recs = [
             SELECT Id, QuoteLineItemId__c, Product_Name__c, Category__c,
@@ -44,16 +96,11 @@ public with sharing class DealDeskApplyRecommendations {
             ORDER BY Net_Increase__c DESC NULLS LAST
         ];
 
+        out.totalCount = recs.size();
         if (recs.isEmpty()) {
-            ActionResult r = new ActionResult();
-            r.confirmationMessage = 'No pending recommendations found for this quote. All recommendations may have already been applied.';
-            results.add(r);
-            return results;
+            return out;
         }
 
-        // A single Quote Line can carry several recommendations (different
-        // strategies). For the apply step we choose ONE per line following
-        // the priority order configured in DealDesk_Strategy_Priority__mdt.
         Map<String, Integer> strategyPriority = DealDeskConfig.getStrategyPriorities();
 
         Set<Id> lineItemIds = new Set<Id>();
@@ -78,11 +125,10 @@ public with sharing class DealDeskApplyRecommendations {
              WHERE Id IN :lineItemIds]
         );
 
-        // Revenue Cloud accepts a value on Discount (Percentage) ONLY when
-        // no other pricing field is touched in the same DML. Setting
-        // Discount + UnitPrice together triggers FIELD_INTEGRITY_EXCEPTION
-        // (or silently zeroes both fields). We only update Discount; the
-        // Pricing Engine recomputes the rest of the waterfall on next view.
+        // Revenue Cloud accepts Discount (Percentage) ONLY when no other
+        // pricing field is touched in the same DML. Setting Discount +
+        // UnitPrice together triggers FIELD_INTEGRITY_EXCEPTION. We only
+        // touch Discount; the Pricing Engine recomputes the rest on view.
         List<QuoteLineItem> toUpdate = new List<QuoteLineItem>();
         for (Id qliId : bestRecPerLine.keySet()) {
             QuoteLineItem qli = lineItemMap.get(qliId);
@@ -92,11 +138,10 @@ public with sharing class DealDeskApplyRecommendations {
             toUpdate.add(new QuoteLineItem(Id = qliId, Discount = pct));
         }
 
-        Integer appliedCount = 0;
         for (DealDesk_Recommendation__c rec : recs) {
             if (lineItemMap.containsKey(rec.QuoteLineItemId__c)) {
                 rec.Applied__c = true;
-                appliedCount++;
+                out.appliedCount++;
             }
         }
 
@@ -106,14 +151,11 @@ public with sharing class DealDeskApplyRecommendations {
         if (!recs.isEmpty()) {
             update recs;
         }
+        return out;
+    }
 
-        ActionResult ar = new ActionResult();
-        ar.confirmationMessage = 'The recommended discounts have been successfully applied to your quote. '
-            + 'Let me know if you need anything else!\n\n'
-            + 'Applied recommended discounts to ' + appliedCount + ' of ' + recs.size()
-            + ' recommended line(s).';
-        results.add(ar);
-
-        return results;
+    public class ApplyResult {
+        public Integer appliedCount = 0;
+        public Integer totalCount = 0;
     }
 }

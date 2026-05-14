@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-    <label>Tech</label>
+    <label>Alarmas</label>
     <protected>false</protected>
     <values>
         <field>Display_Order__c</field>
-        <value xsi:type="xsd:double">7.0</value>
+        <value xsi:type="xsd:double">2.0</value>
     </values>
     <values>
         <field>Hero_Keywords__c</field>
-        <value xsi:type="xsd:string"></value>
+        <value xsi:type="xsd:string">alarma negocios,alarma sin luz,alarma pro</value>
     </values>
     <values>
         <field>Is_Hero_Category__c</field>
@@ -16,10 +16,10 @@
     </values>
     <values>
         <field>Keywords__c</field>
-        <value xsi:type="xsd:string">usb,cargador,charger,headphone,auricular,earbud,powerbank,speaker,wireless</value>
+        <value xsi:type="xsd:string">alarma,alarmas</value>
     </values>
     <values>
         <field>Selling_Model_Category__c</field>
-        <value xsi:type="xsd:string">Auto</value>
+        <value xsi:type="xsd:string">MRR</value>
     </values>
 </CustomMetadata>

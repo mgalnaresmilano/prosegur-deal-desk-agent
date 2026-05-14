@@ -1,0 +1,13 @@
+{
+  "required": ["quoteId"],
+  "properties": {
+    "quoteId": {
+      "title": "Quote Id",
+      "description": "Id del registro Quote de Revenue Cloud a analizar. El agente debe pasar el Id del presupuesto que el usuario quiere puntuar o analizar.",
+      "lightning:type": "lightning__recordIdType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": true
+    }
+  },
+  "lightning:type": "lightning__objectType"
+}

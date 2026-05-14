@@ -1,0 +1,13 @@
+{
+  "properties": {
+    "confirmationMessage": {
+      "title": "Mensaje de confirmacion",
+      "description": "Mensaje en espanol con el numero de lineas de presupuesto actualizadas y el estado de las recomendaciones aplicadas (Status = Applied, Applied = true).",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isDisplayable": true,
+      "copilotAction:isUsedByPlanner": true
+    }
+  },
+  "lightning:type": "lightning__objectType"
+}

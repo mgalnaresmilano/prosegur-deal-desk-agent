@@ -10,39 +10,44 @@
         <valueSetDefinition>
             <sorted>false</sorted>
             <value>
-                <fullName>Hero Pricing</fullName>
+                <fullName>Churn Mitigation</fullName>
                 <default>false</default>
-                <label>Hero Pricing</label>
+                <label>Churn Mitigation</label>
             </value>
             <value>
-                <fullName>Volume Bonus</fullName>
+                <fullName>Loyalty Retention</fullName>
                 <default>false</default>
-                <label>Volume Bonus</label>
+                <label>Loyalty Retention</label>
             </value>
             <value>
-                <fullName>Margin Protection</fullName>
+                <fullName>Segmentation Match</fullName>
                 <default>false</default>
-                <label>Margin Protection</label>
+                <label>Segmentation Match</label>
             </value>
             <value>
-                <fullName>Header Reallocation</fullName>
+                <fullName>Lifetime Value Optimization</fullName>
                 <default>false</default>
-                <label>Header Reallocation</label>
+                <label>Lifetime Value Optimization</label>
             </value>
             <value>
-                <fullName>Stock Alignment</fullName>
+                <fullName>Industry Benchmark Match</fullName>
                 <default>false</default>
-                <label>Stock Alignment</label>
+                <label>Industry Benchmark Match</label>
             </value>
             <value>
-                <fullName>Bundle Optimization</fullName>
+                <fullName>Bundle Retention</fullName>
                 <default>false</default>
-                <label>Bundle Optimization</label>
+                <label>Bundle Retention</label>
             </value>
             <value>
-                <fullName>Compliance</fullName>
+                <fullName>Margin Floor</fullName>
                 <default>false</default>
-                <label>Compliance</label>
+                <label>Margin Floor</label>
+            </value>
+            <value>
+                <fullName>Compliance Approval Avoidance</fullName>
+                <default>false</default>
+                <label>Compliance Approval Avoidance</label>
             </value>
         </valueSetDefinition>
     </valueSet>

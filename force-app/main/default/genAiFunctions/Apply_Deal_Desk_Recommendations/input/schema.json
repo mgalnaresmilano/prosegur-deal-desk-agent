@@ -1,0 +1,13 @@
+{
+  "required": ["quoteId"],
+  "properties": {
+    "quoteId": {
+      "title": "Quote Id",
+      "description": "Id del registro Quote de Revenue Cloud cuyas DealDesk Recommendations deben aplicarse a las lineas (QuoteLineItem). Debe ser el mismo Quote previamente analizado con Score Quote for Deal Desk.",
+      "lightning:type": "lightning__recordIdType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": true
+    }
+  },
+  "lightning:type": "lightning__objectType"
+}
